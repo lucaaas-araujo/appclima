@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimaLab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero" aria-labelledby="app-title">
+            <div class="hero-copy">
+                <p class="kicker">Planejador climatico</p>
+                <h1 id="app-title">ClimaLab</h1>
+                <p>
+                    Compare cidades, escolha seu tipo de plano e descubra onde o tempo esta mais favoravel para sair, treinar ou viajar.
+                </p>
+            </div>
+
+            <form class="control-panel" id="weather-form">
+                <label for="city-input">Cidades para comparar</label>
+                <div class="search-line">
+                    <input
+                        id="city-input"
+                        type="text"
+                        placeholder="Ex.: Sao Paulo, Santos, Campinas"
+                        autocomplete="off"
+                    >
+                    <button id="fetch-weather" type="submit">Analisar</button>
+                </div>
+
+                <fieldset class="mode-picker">
+                    <legend>Tipo de plano</legend>
+                    <label>
+                        <input type="radio" name="profile" value="passeio" checked>
+                        <span>Passeio</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="profile" value="treino">
+                        <span>Treino</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="profile" value="viagem">
+                        <span>Viagem</span>
+                    </label>
+                </fieldset>
+
+                <div class="preset-row" aria-label="Sugestoes de busca">
+                    <button type="button" data-city="Sao Paulo, Santos, Campos do Jordao">Bate-volta SP</button>
+                    <button type="button" data-city="Recife, Natal, Joao Pessoa">Litoral NE</button>
+                    <button type="button" data-city="Curitiba, Florianopolis, Gramado">Rota Sul</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="insight-board" id="insight-board" aria-live="polite">
+            <article>
+                <span>Melhor escolha</span>
+                <strong id="best-city">--</strong>
+            </article>
+            <article>
+                <span>Maior chance de chuva</span>
+                <strong id="rain-risk">--</strong>
+            </article>
+            <article>
+                <span>Mais quente</span>
+                <strong id="heat-peak">--</strong>
+            </article>
+        </section>
+
+        <section id="weather-result" class="result-grid" aria-live="polite">
+            <div class="welcome-card">
+                <p class="kicker">Comece por aqui</p>
+                <h2>Digite cidades e receba um ranking climatico.</h2>
+                <p>O ClimaLab analisa temperatura, vento, chuva e previsao para sugerir a melhor opcao conforme seu plano.</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>
